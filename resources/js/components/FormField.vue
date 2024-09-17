@@ -1,70 +1,14 @@
 <template>
-    <default-field :field="field" :errors="errors" :full-width-content="true">
-        <template slot="field">
+    <DefaultField :field="field" :errors="errors" :full-width-content="true">
+        <template #field>
             <div class="form-input form-input-bordered px-0 overflow-hidden">
                 <textarea ref="theTextarea"></textarea>
             </div>
         </template>
-    </default-field>
+    </DefaultField>
 </template>
 
-<style src="codemirror/lib/codemirror.css" />
 
-<style src="codemirror/theme/3024-day.css" />
-<style src="codemirror/theme/3024-night.css" />
-<style src="codemirror/theme/abcdef.css" />
-<style src="codemirror/theme/ambiance-mobile.css" />
-<style src="codemirror/theme/ambiance.css" />
-<style src="codemirror/theme/base16-dark.css" />
-<style src="codemirror/theme/base16-light.css" />
-<style src="codemirror/theme/bespin.css" />
-<style src="codemirror/theme/blackboard.css" />
-<style src="codemirror/theme/cobalt.css" />
-<style src="codemirror/theme/colorforth.css" />
-<style src="codemirror/theme/darcula.css" />
-<style src="codemirror/theme/dracula.css" />
-<style src="codemirror/theme/duotone-dark.css" />
-<style src="codemirror/theme/duotone-light.css" />
-<style src="codemirror/theme/eclipse.css" />
-<style src="codemirror/theme/elegant.css" />
-<style src="codemirror/theme/erlang-dark.css" />
-<style src="codemirror/theme/gruvbox-dark.css" />
-<style src="codemirror/theme/hopscotch.css" />
-<style src="codemirror/theme/icecoder.css" />
-<style src="codemirror/theme/idea.css" />
-<style src="codemirror/theme/isotope.css" />
-<style src="codemirror/theme/lesser-dark.css" />
-<style src="codemirror/theme/liquibyte.css" />
-<style src="codemirror/theme/lucario.css" />
-<style src="codemirror/theme/material.css" />
-<style src="codemirror/theme/mbo.css" />
-<style src="codemirror/theme/mdn-like.css" />
-<style src="codemirror/theme/midnight.css" />
-<style src="codemirror/theme/monokai.css" />
-<style src="codemirror/theme/neat.css" />
-<style src="codemirror/theme/neo.css" />
-<style src="codemirror/theme/night.css" />
-<style src="codemirror/theme/oceanic-next.css" />
-<style src="codemirror/theme/panda-syntax.css" />
-<style src="codemirror/theme/paraiso-dark.css" />
-<style src="codemirror/theme/paraiso-light.css" />
-<style src="codemirror/theme/pastel-on-dark.css" />
-<style src="codemirror/theme/railscasts.css" />
-<style src="codemirror/theme/rubyblue.css" />
-<style src="codemirror/theme/seti.css" />
-<style src="codemirror/theme/shadowfox.css" />
-<style src="codemirror/theme/solarized.css" />
-<style src="codemirror/theme/ssms.css" />
-<style src="codemirror/theme/the-matrix.css" />
-<style src="codemirror/theme/tomorrow-night-bright.css" />
-<style src="codemirror/theme/tomorrow-night-eighties.css" />
-<style src="codemirror/theme/ttcn.css" />
-<style src="codemirror/theme/twilight.css" />
-<style src="codemirror/theme/vibrant-ink.css" />
-<style src="codemirror/theme/xq-dark.css" />
-<style src="codemirror/theme/xq-light.css" />
-<style src="codemirror/theme/yeti.css" />
-<style src="codemirror/theme/zenburn.css" />
 
 <script>
 import CodeMirror from 'codemirror'
@@ -86,7 +30,6 @@ export default {
                 indentWithTabs: true,
                 lineWrapping: true,
                 lineNumbers: true,
-                theme: '3024-day',
                 viewportMargin: Infinity,
             },
             ...this.field.options,
@@ -100,7 +43,9 @@ export default {
 
         this.doc.setValue(this.field.value)
     },
+    methods:{
 
+    },
     computed: {
         doc() {
             return this.codemirror.getDoc()
@@ -110,6 +55,10 @@ export default {
 </script>
 
 <style>
+.dark .CodeMirror-gutters{
+    background: #090300;
+    border-right: 1px solid #090300;
+}
 .CodeMirror {
     min-height: 50px;
     font: 14px/1.5 Menlo, Consolas, Monaco, 'Andale Mono', monospace;
